@@ -289,7 +289,8 @@ export default function Portfolio() {
                 {
                   icon: Briefcase,
                   title: "Experience",
-                  content: "Web Developer Intern at Four Vision Media • May 2023 – June 2023\nWeb Developer Intern at PT Mobilus Interactive Teknologi • April 2022 – July 2022",
+                  content: "Web Developer Intern",
+                  sub: "Four Vision Media • May 2023 – June 2023"
                 },
               ].map((item, i) => (
                 <div
