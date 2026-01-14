@@ -290,7 +290,7 @@ export default function Portfolio() {
                   icon: Briefcase,
                   title: "Experience",
                   content: "Full-Stack Developer Intern",
-                  sub: "Four Vision Media • May 2023 – June 2025",
+                  sub: "Four Vision Media • May 2023 – June 2023",
                 },
               ].map((item, i) => (
                 <div
