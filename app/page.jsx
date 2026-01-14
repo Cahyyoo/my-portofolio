@@ -289,8 +289,8 @@ export default function Portfolio() {
                 {
                   icon: Briefcase,
                   title: "Experience",
-                  content: "Full-Stack Developer Intern",
-                  sub: "Four Vision Media • May 2023 – June 2023",
+                  content: "Web Developer Intern",
+                  sub: "Four Vision Media • May 2023 – June 2023\nPT Mobilus Interactive Teknologi • April 2022 – July 2022",
                 },
               ].map((item, i) => (
                 <div
