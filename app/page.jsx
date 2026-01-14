@@ -254,7 +254,7 @@ export default function Portfolio() {
               </p>
               <div className="flex gap-4 pt-4">
                 <a
-                  href="https://github.com/dwicahyomn"
+                  href="https://github.com/Cahyyoo"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 bg-gray-800 hover:bg-cyan-500/20 rounded-lg transition-all hover:scale-110"
