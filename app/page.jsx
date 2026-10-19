@@ -1322,7 +1322,7 @@ export default function Portfolio() {
               </div>
               <div className="flex flex-col">
                 <span className="text-sm font-semibold tracking-tight text-white leading-none">
-                  Dwi Cahyo
+                  Dwi Cahyo Mulyo Nugroho
                 </span>
                 <span className="text-[11px] text-zinc-400 mt-1 leading-none">
                   Software &amp; IoT Engineer
