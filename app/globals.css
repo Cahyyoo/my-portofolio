@@ -3,33 +3,169 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px; /* keeps section titles clear of the fixed navbar */
+    background-color: #000000;
+  }
   body {
-    @apply antialiased;
+    @apply antialiased bg-black text-zinc-100 overflow-x-hidden;
+  }
+
+  /* Clear keyboard focus without affecting mouse users */
+  :focus-visible {
+    outline: 2px solid rgba(253, 230, 138, 0.85);
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* The progress bar is the autoplay timer, so it keeps its real duration */
+  .animate-carousel-progress {
+    animation-duration: 5.5s !important;
   }
 }
 
 @layer utilities {
+  /* 3D Perspective & Transform Helpers */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .perspective-1400 {
+    perspective: 1400px;
+  }
+
+  .perspective-2000 {
+    perspective: 2000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  /* Senior UI/UX Elevated Dark Glass Surface */
+  .surface-card {
+    background: linear-gradient(
+      180deg,
+      rgba(24, 24, 29, 0.78) 0%,
+      rgba(6, 6, 9, 0.94) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+      0 24px 60px -12px rgba(0, 0, 0, 0.95);
+  }
+
+  /* Choreographed 3D Entrance & Content Transitions */
   .animate-fade-in {
-    animation: fadeIn 0.8s ease-in forwards;
+    animation: fadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   .animate-slide-up {
-    animation: slideUp 0.8s ease-out forwards;
+    animation: slideUp3D 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   .animate-slide-up-delay-1 {
-    animation: slideUp 0.8s ease-out 0.2s forwards;
     opacity: 0;
+    animation: slideUp3D 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
   }
 
   .animate-slide-up-delay-2 {
-    animation: slideUp 0.8s ease-out 0.4s forwards;
     opacity: 0;
+    animation: slideUp3D 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
   }
 
   .animate-slide-up-delay-3 {
-    animation: slideUp 0.8s ease-out 0.6s forwards;
     opacity: 0;
+    animation: slideUp3D 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.36s forwards;
+  }
+
+  .animate-content-switch {
+    animation: contentSwitch3D 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-coverflow-3d {
+    opacity: 0;
+    animation: coverflow3D 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-slide-next-3d {
+    animation: slideNext3D 0.48s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+    will-change: transform, opacity;
+  }
+
+  .animate-slide-prev-3d {
+    animation: slidePrev3D 0.48s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+    will-change: transform, opacity;
+  }
+
+  .animate-carousel-progress {
+    animation: carouselProgress 5.5s linear forwards;
+  }
+
+  .animate-ken-burns {
+    animation: kenBurns 12s ease-out forwards;
+  }
+
+  .animate-role-morph {
+    animation: roleMorph 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-stagger-item {
+    opacity: 0;
+    animation: staggerItem3D 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-float-slow {
+    animation: floatZeroG 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: floatZeroG 7s ease-in-out 2s infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spinSlow 30s linear infinite;
+  }
+
+  .animate-spin-reverse-slow {
+    animation: spinReverseSlow 22s linear infinite;
+  }
+
+  .animate-orbit-3d {
+    animation: orbit3D 14s linear infinite;
+  }
+
+  .animate-orbit-3d-reverse {
+    animation: orbit3DReverse 18s linear infinite;
+  }
+
+  .animate-pulse-halo {
+    animation: pulseHalo 4s ease-in-out infinite;
+  }
+
+  .animate-shooting-star {
+    animation: shootingStar 5s linear infinite;
+  }
+
+  .animate-shooting-star-delayed {
+    animation: shootingStar 6.5s linear 2.5s infinite;
+  }
+
+  .animate-modal-in {
+    animation: modalIn3D 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 }
 
@@ -42,13 +178,212 @@
   }
 }
 
-@keyframes slideUp {
+@keyframes slideUp3D {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: perspective(1000px) translateY(28px) rotateX(10deg) scale(0.96);
+    filter: blur(6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
+    filter: blur(0px);
   }
+}
+
+@keyframes contentSwitch3D {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes coverflow3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translateX(20px) translateZ(-40px)
+      rotateY(-10deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translateX(0) translateZ(0px) rotateY(0deg)
+      scale(1);
+  }
+}
+
+@keyframes slideNext3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) translate3d(36px, 0, -24px)
+      rotateY(-5deg) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes slidePrev3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) translate3d(-36px, 0, -24px)
+      rotateY(5deg) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes carouselProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes kenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes roleMorph {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes staggerItem3D {
+  from {
+    opacity: 0;
+    transform: translateY(14px) translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateX(0);
+  }
+}
+
+@keyframes modalIn3D {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) translateY(24px) rotateX(12deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes floatZeroG {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.6deg);
+  }
+}
+
+@keyframes orbit3D {
+  from {
+    transform: rotateX(68deg) rotateY(-12deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(68deg) rotateY(-12deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbit3DReverse {
+  from {
+    transform: rotateX(64deg) rotateY(16deg) rotateZ(360deg);
+  }
+  to {
+    transform: rotateX(64deg) rotateY(16deg) rotateZ(0deg);
+  }
+}
+
+@keyframes pulseHalo {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.07);
+  }
+}
+
+@keyframes shootingStar {
+  0% {
+    transform: translateX(0) translateY(0) rotate(215deg) scale(0);
+    opacity: 0;
+  }
+  8% {
+    transform: translateX(-80px) translateY(50px) rotate(215deg) scale(1);
+    opacity: 1;
+  }
+  22% {
+    transform: translateX(-340px) translateY(210px) rotate(215deg) scale(0.4);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-340px) translateY(210px) rotate(215deg) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverseSlow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* Pure Dark Space Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 212, 216, 0.45);
 }
