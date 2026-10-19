@@ -1597,7 +1597,7 @@ export default function Portfolio() {
                         <GraduationCap size={20} />
                       </div>
                       <span className="text-xs font-medium px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-zinc-300">
-                        2022 – Present
+                        2023 – Present
                       </span>
                     </div>
                     <div>
